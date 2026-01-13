@@ -1,0 +1,61 @@
+﻿### Todo API - CRUD Operations
+### ===========================================
+
+### Get all todos
+GET {{baseUrl}}/api/todos
+Accept: application/json
+
+### Get completed todos only
+GET {{baseUrl}}/api/todos?isComplete=true
+Accept: application/json
+
+### Get incomplete todos only
+GET {{baseUrl}}/api/todos?isComplete=false
+Accept: application/json
+
+### Add a new todo
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "id": 0,
+  "title": "Buy groceries",
+  "isComplete": false
+}
+
+### Add another todo
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "id": 0,
+  "title": "Walk the dog",
+  "isComplete": false
+}
+
+### Add a completed todo
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "id": 0,
+  "title": "Finish homework",
+  "isComplete": true
+}
+
+### Mark todo as complete (replace {id} with actual ID)
+PATCH {{baseUrl}}/api/todos/1/complete
+Accept: application/json
+
+### Mark todo as incomplete (replace {id} with actual ID)
+PATCH {{baseUrl}}/api/todos/1/incomplete
+Accept: application/json
+
+### Mark todo 2 as complete
+PATCH {{baseUrl}}/api/todos/2/complete
+Accept: application/json
+
+### Mark todo 2 as incomplete
+PATCH {{baseUrl}}/api/todos/2/incomplete
+Accept: application/json
+

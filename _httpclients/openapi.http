@@ -1,0 +1,13 @@
+﻿### OpenAPI / Scalar Documentation
+### ===========================================
+
+### Get OpenAPI specification (JSON)
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+### Access Scalar API Documentation UI
+### Note: Open this URL in a browser for the interactive UI
+# @no-redirect
+GET {{baseUrl}}/scalar/v1
+Accept: text/html
+

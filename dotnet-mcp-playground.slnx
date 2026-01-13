@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TodoApi/TodoApi.csproj" />
+  </Folder>
+  <Folder Name="/_httpClients/">
+    <File Path="_httpclients/http-client.env.json" />
+    <File Path="_httpclients/mcp.http" />
+    <File Path="_httpclients/openapi.http" />
+    <File Path="_httpclients/todos.http" />
+  </Folder>
+  <Folder Name="/_solution items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+</Solution>

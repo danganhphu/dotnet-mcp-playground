@@ -1,0 +1,150 @@
+﻿### ===========================================
+### MCP (Model Context Protocol) Endpoints
+### ===========================================
+
+### MCP SSE Connection
+### Note: This establishes a Server-Sent Events connection
+### Use this to test if the MCP endpoint is accessible
+GET {{baseUrl}}/mcp
+Accept: text/event-stream
+
+### MCP Initialize (JSON-RPC 2.0)
+### This is typically sent by MCP clients to initialize the connection
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "http-client-test",
+      "version": "1.0.0"
+    }
+  }
+}
+
+### MCP List Tools (JSON-RPC 2.0)
+### Lists all available MCP tools
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}
+
+### MCP Call Tool - GetTodos
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "GetTodos",
+    "arguments": {}
+  }
+}
+
+### MCP Call Tool - GetTodos (incomplete only)
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "GetTodos",
+    "arguments": {
+      "isComplete": false
+    }
+  }
+}
+
+### MCP Call Tool - GetTodos (completed only)
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tools/call",
+  "params": {
+    "name": "GetTodos",
+    "arguments": {
+      "isComplete": true
+    }
+  }
+}
+
+### MCP Call Tool - AddTodo
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "method": "tools/call",
+  "params": {
+    "name": "AddTodo",
+    "arguments": {
+      "title": "Learn MCP Protocol"
+    }
+  }
+}
+
+### MCP Call Tool - AddMultipleTodos
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "AddMultipleTodos",
+    "arguments": {
+      "titlesJson": "[\"Buy milk\", \"Read a book\", \"Exercise\"]"
+    }
+  }
+}
+
+### MCP Call Tool - MarkTodoComplete
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "method": "tools/call",
+  "params": {
+    "name": "MarkTodoComplete",
+    "arguments": {
+      "id": 1
+    }
+  }
+}
+
+### MCP Call Tool - MarkTodoIncomplete
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "method": "tools/call",
+  "params": {
+    "name": "MarkTodoIncomplete",
+    "arguments": {
+      "id": 1
+    }
+  }
+}
